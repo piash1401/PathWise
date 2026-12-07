@@ -1,0 +1,113 @@
+/* studio.css: visual polish only. Load after plan.css. Delete the <link> to undo. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+.pro{
+  --night:#07122b;--ink:#0a1a3a;--cobalt:#2f5bea;--teal:#14b8a6;--gold:#f2b544;
+  --paper:#f4f6fa;--line:#dde3ee;--accent:var(--cobalt);--bd:var(--line);--bg:var(--paper);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --sh:0 1px 2px rgba(10,26,58,.05),0 10px 26px -14px rgba(10,26,58,.16);
+  --sh-up:0 2px 4px rgba(10,26,58,.05),0 26px 44px -22px rgba(47,91,234,.38);
+  --disp:"Bricolage Grotesque","Instrument Sans",system-ui,sans-serif;
+  --body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+
+/* 1. background: paper, cobalt glow top right, dots fading downward */
+.pro,.pro.on-plan{background:var(--paper)!important;color:var(--ink)}
+.pro .app-shell .main-area{margin-left:0!important}
+.pro .main-area::before,.pro .main-area::after{content:""!important;position:fixed!important;inset:0 0 0 84px!important;z-index:0!important;pointer-events:none!important}
+.pro .main-area::before{background:radial-gradient(820px 460px at 94% -6%,rgba(47,91,234,.17),transparent 66%),radial-gradient(520px 360px at 0% 0%,rgba(20,184,166,.06),transparent 70%)!important}
+.pro .main-area::after{background-image:radial-gradient(rgba(10,26,58,.24) 1px,transparent 1.3px)!important;background-size:22px 22px!important;opacity:.5!important;-webkit-mask-image:linear-gradient(180deg,#000,transparent 68%)!important;mask-image:linear-gradient(180deg,#000,transparent 68%)!important}
+@media(max-width:900px){.pro .main-area::before,.pro .main-area::after{inset:0!important}}
+
+/* 6. fonts */
+.pro .app-shell,.pro .app-shell *{font-family:var(--body)!important}
+.pro .app-shell code,.pro .app-shell pre{font-family:ui-monospace,Menlo,Consolas,monospace!important}
+.pro .app-shell h1,.pro .app-shell h2,.pro .app-shell h3,.pro .tb-row h2,
+.pro .pl-big span,.pro .pl-money b,.pro .dz-cards b,.pro .stat-value,.pro .pl-score{font-family:var(--disp)!important;font-weight:800!important;letter-spacing:-.025em}
+.pro .app-shell h1{line-height:1.08}
+.pro .app-shell h3{font-weight:700!important}
+.pro .pl-link{font-family:inherit!important}
+
+/* 2. rail */
+.pro .rail{background:linear-gradient(180deg,#0a1838,var(--night) 60%)!important;border-right:1px solid rgba(255,255,255,.06)!important;box-shadow:10px 0 40px -24px rgba(7,18,43,.6)}
+.pro .rail-logo img{background:#fff;border-radius:12px;padding:4px;box-sizing:border-box;box-shadow:0 8px 20px -8px rgba(0,0,0,.5)}
+.pro .rail .rail-link{color:rgba(205,217,245,.68)!important;border-radius:16px;transition:background .25s var(--ease),color .2s,box-shadow .3s var(--ease),translate .25s var(--ease)}
+.pro .rail .rail-link:hover{background:rgba(255,255,255,.08)!important;color:#fff!important;translate:0 -1px}
+.pro .rail .rail-link.active{background:var(--cobalt)!important;color:#fff!important;box-shadow:0 10px 24px -6px rgba(47,91,234,.85),inset 0 1px 0 rgba(255,255,255,.22)}
+.pro .rail-avatar{background:linear-gradient(135deg,var(--cobalt),var(--teal))!important;box-shadow:0 0 0 3px rgba(255,255,255,.1);transition:box-shadow .25s}
+.pro .rail-avatar:hover{box-shadow:0 0 0 3px rgba(255,255,255,.28)}
+.pro .user-menu{border-radius:18px;border-color:var(--line);box-shadow:0 30px 60px -20px rgba(7,18,43,.4);animation:proPop .25s var(--ease)}
+
+/* 3. top header */
+.pro .topbar{display:block!important;height:auto!important;position:sticky!important;top:0;z-index:30!important;
+  background:rgba(244,246,250,.72)!important;-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);
+  border-bottom:1px solid rgba(221,227,238,.9)!important;box-shadow:0 8px 24px -22px rgba(10,26,58,.4)}
+.pro .subnav a{transition:color .2s,border-color .25s}
+.pro .subnav a.on{border-color:var(--cobalt)}
+
+/* 4. cards */
+.pro .card,.pro .pl-card,.pro .dz-head,.pro .prog,.pro .ex-card,.pro .stat-card,.pro .app,.pro .cost-box,.pro .kb-card,.pro .cov,.pro .ov-hero,.pro .pl-data{
+  border:1px solid var(--line)!important;border-radius:20px!important;box-shadow:var(--sh)!important;background-color:#fff;
+  transition:translate .3s var(--ease),box-shadow .35s var(--ease),border-color .25s}
+.pro .pl-card{background:rgba(255,255,255,.92)}
+.pro .pl-tile,.pro .pl-dl,.pro .pl-match{border-color:var(--line)!important;border-radius:18px!important;transition:translate .3s var(--ease),box-shadow .35s var(--ease),border-color .25s}
+.pro .prog:hover,.pro .ex-card:hover,.pro .stat-card:hover,.pro .app:hover,.pro .cost-box:hover,.pro .kb-card:hover,.pro .cov:hover,
+.pro .pl-card:hover,.pro .pl-tile:hover,.pro .pl-dl:hover,.pro .pl-match:hover,.pro .card:not(:has(input,select,textarea,textarea)):hover{
+  translate:0 -4px;box-shadow:var(--sh-up)!important;border-color:#c3d0f3!important;transform:none}
+.pro .dz-flag,.pro .pg-score{border-radius:16px}
+.pro .pl-hero{border-radius:28px;box-shadow:0 34px 70px -32px rgba(7,18,43,.8)}
+
+/* 5. buttons and inputs */
+.pro .btn{border-radius:999px!important;font-weight:600;padding-inline:20px;transition:background .25s,color .2s,border-color .25s,translate .25s var(--ease),box-shadow .3s}
+.pro .btn-sm{padding-inline:14px}
+.pro .btn-primary{background:var(--ink)!important;color:#fff!important;box-shadow:0 10px 22px -12px rgba(10,26,58,.7)!important}
+.pro .btn-primary:hover{background:var(--cobalt)!important;translate:0 -2px;box-shadow:0 14px 28px -12px rgba(47,91,234,.75)!important}
+.pro .btn-outline{background:#fff!important;border:1px solid var(--line)!important;color:var(--ink)!important}
+.pro .btn-outline:hover{border-color:var(--cobalt)!important;color:var(--cobalt)!important;translate:0 -2px}
+.pro .btn:active{translate:0 0;transition-duration:.08s}
+.pro .field input,.pro .field select,.pro .field textarea,.pro .dz-status select,
+.pro .content-view :is(input:not([type=checkbox],[type=radio],[type=file],[type=range]),select,textarea){
+  border:1px solid var(--line)!important;border-radius:14px!important;background-color:#fff;color:var(--ink);transition:border-color .2s,box-shadow .25s var(--ease)}
+.pro .field textarea{border-radius:16px!important}
+.pro .field input:focus,.pro .field select:focus,.pro .field textarea:focus,.pro .dz-status select:focus,
+.pro .content-view :is(input,select,textarea):focus{border-color:var(--cobalt)!important;box-shadow:0 0 0 4px rgba(47,91,234,.16)!important;outline:none}
+.pro .field label{color:#33466b;font-weight:600}
+.pro .check-pill,.pro .choice-card{transition:border-color .2s,background .2s,box-shadow .25s,translate .25s var(--ease)}
+.pro .choice-card:hover{translate:0 -2px;border-color:#b8c9f5}
+.pro :is(a,button,summary):focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:10px}
+.pro .toast{background:var(--night);border-radius:16px;box-shadow:0 24px 50px -18px rgba(7,18,43,.6)}
+
+/* progress and skeletons */
+.pro .bar{background:#e6ecf8;border-radius:99px;overflow:hidden}
+.pro .bar>div,.pro .pl-fill,.pro .pl-fbar i,.pro .pl-stack i{border-radius:99px;transform-origin:left center;animation:proGrow .9s var(--ease) both}
+.pro .bar>div{background:linear-gradient(90deg,var(--cobalt),var(--teal))!important}
+.pro .sk{background:linear-gradient(90deg,#e9eef8 20%,#f8faff 50%,#e9eef8 80%);background-size:220% 100%;animation:proShimmer 1.4s linear infinite}
+
+/* 7. motion */
+.pro .content-view.active>*:not(.side-panel):not([hidden]){animation:proRise .55s var(--ease) both}
+.pro .content-view.active>*:nth-child(1){animation-delay:0s}
+.pro .content-view.active>*:nth-child(2){animation-delay:.06s}
+.pro .content-view.active>*:nth-child(3){animation-delay:.12s}
+.pro .content-view.active>*:nth-child(4){animation-delay:.18s}
+.pro .content-view.active>*:nth-child(5){animation-delay:.24s}
+.pro .content-view.active>*:nth-child(6){animation-delay:.3s}
+.pro .content-view.active>*:nth-child(n+7){animation-delay:.36s}
+.pro .content-view.active :is(.cov-grid,.form-grid,.pl-tiles,.dz-cards,.stack)>*{animation:proRise .5s var(--ease) both}
+.pro .content-view.active :is(.cov-grid,.form-grid,.pl-tiles,.dz-cards,.stack)>*:nth-child(1){animation-delay:.1s}
+.pro .content-view.active :is(.cov-grid,.form-grid,.pl-tiles,.dz-cards,.stack)>*:nth-child(2){animation-delay:.16s}
+.pro .content-view.active :is(.cov-grid,.form-grid,.pl-tiles,.dz-cards,.stack)>*:nth-child(3){animation-delay:.22s}
+.pro .content-view.active :is(.cov-grid,.form-grid,.pl-tiles,.dz-cards,.stack)>*:nth-child(4){animation-delay:.28s}
+.pro .content-view.active :is(.cov-grid,.form-grid,.pl-tiles,.dz-cards,.stack)>*:nth-child(n+5){animation-delay:.34s}
+@keyframes proRise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes proGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes proShimmer{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes proPop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .pro *,.pro *::before,.pro *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .pro .card:hover,.pro .pl-card:hover,.pro .pl-tile:hover,.pro .btn:hover{translate:none!important}
+}
+
+/* Explore, Shortlist, Money, AI guide: different full-page background (Plan keeps paper).
+   Change --page-bg to any colour you like. */
+.pro:not(.on-plan){--page-bg:#e6edfb;background:var(--page-bg)!important}
+.pro:not(.on-plan) .topbar{background:rgba(230,237,251,.74)!important}

@@ -1,0 +1,7 @@
+/* Removes the old 248px sidebar offset and aligns the header with the page content */
+.pro .app-shell .main-area { margin-left: 0 !important; }
+.pro .topbar { display: block !important; height: auto !important; }
+@media (min-width: 901px) {
+  .pro .topbar { padding: 0 !important; }
+  .pro .tb-row { padding: 0 36px; box-sizing: border-box; }
+}

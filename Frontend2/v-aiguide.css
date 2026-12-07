@@ -1,0 +1,251 @@
+/* PathWise · AI guide (#counsellor) restyle. New file: nothing else is edited.
+   Load it AFTER shell.css:  <link rel="stylesheet" href="v-aiguide.css">
+   Every rule is scoped to  .pro #counsellor  . Colours come from var(--s-*) with fallbacks, so a dark theme can override them. */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap');
+
+/* ---------- tokens ---------- */
+.pro #counsellor{
+  --v-night:var(--s-night,#07122b);--v-ink:var(--s-ink,#0a1a3a);--v-cobalt:var(--s-cobalt,#2f5bea);--v-teal:var(--s-teal,#14b8a6);--v-gold:var(--s-gold,#f2b544);
+  --v-paper:var(--s-paper,#f4f6fa);--v-line:var(--s-line,#dde3ee);--v-text:var(--s-text,#0a1a3a);--v-muted:var(--s-muted,#5d6c86);
+  --v-card:var(--s-card,#ffffff);--v-raised:var(--s-raised,#ffffff);--v-tint:var(--s-tint,#eef2fb);
+  --v-glass:var(--s-glass,rgba(255,255,255,.74));--v-glass-line:var(--s-glass-line,rgba(255,255,255,.7));--v-hi:var(--s-hi,rgba(255,255,255,.95));
+  --v-ease:cubic-bezier(.22,.8,.24,1);
+  --v-sh1:0 1px 2px rgba(10,26,58,.05),0 4px 10px -2px rgba(10,26,58,.06),0 16px 30px -14px rgba(10,26,58,.14);
+  --v-sh2:0 1px 2px rgba(10,26,58,.05),0 8px 18px -6px rgba(10,26,58,.08),0 34px 60px -28px rgba(10,26,58,.26);
+  color:var(--v-text);
+}
+.pro #counsellor,.pro #counsellor *{font-family:'Instrument Sans','Segoe UI',system-ui,sans-serif!important}
+.pro #counsellor :is(h1,h2,h3,h4){font-family:'Bricolage Grotesque','Instrument Sans',system-ui,sans-serif!important;font-weight:800;letter-spacing:-.03em}
+.pro #counsellor :is(code,pre,pre *){font-family:ui-monospace,'SF Mono',Menlo,Consolas,monospace!important}
+.pro #counsellor ::selection{background:rgba(47,91,234,.22)}
+.pro #counsellor .cx-msg.user ::selection{background:rgba(255,255,255,.3)}
+.pro #counsellor :is(button,a,textarea,summary):focus-visible{outline:2px solid var(--v-cobalt);outline-offset:3px;border-radius:12px}
+.pro #counsellor :is(button):active{transform:scale(.98)}
+
+/* ---------- motion ---------- */
+.pro #counsellor.content-view.active{animation:v-in .5s var(--v-ease)}
+@keyframes v-in{from{opacity:0;transform:translateY(12px) scale(.995)}to{opacity:1;transform:none}}
+@keyframes v-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes v-shim{to{background-position:-200% 0}}
+@keyframes v-fade{to{opacity:0;visibility:hidden}}
+@keyframes v-pulse{0%{box-shadow:0 0 0 0 rgba(20,184,166,.5)}70%,100%{box-shadow:0 0 0 7px rgba(20,184,166,0)}}
+@keyframes v-bounce{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-6px);opacity:1}}
+@keyframes v-blink{50%{opacity:0}}
+@keyframes v-flash{0%,100%{box-shadow:0 0 0 0 rgba(242,181,68,0)}30%{box-shadow:0 0 0 5px rgba(242,181,68,.45)}}
+@keyframes v-dash{to{stroke-dashoffset:-6.4}}
+@keyframes v-ping{0%{r:1.6;opacity:.9}100%{r:5;opacity:0}}
+.pro #counsellor :is(.cx-msg,.cx-conv,.cx-srcc):nth-child(2){animation-delay:.05s}
+.pro #counsellor :is(.cx-msg,.cx-conv,.cx-srcc):nth-child(3){animation-delay:.1s}
+.pro #counsellor :is(.cx-msg,.cx-conv,.cx-srcc):nth-child(4){animation-delay:.15s}
+.pro #counsellor :is(.cx-msg,.cx-conv,.cx-srcc):nth-child(5){animation-delay:.2s}
+.pro #counsellor :is(.cx-msg,.cx-conv,.cx-srcc):nth-child(6){animation-delay:.25s}
+.pro #counsellor :is(.cx-msg,.cx-conv,.cx-srcc):nth-child(n+7){animation-delay:.3s}
+
+/* ---------- layout ---------- */
+.pro #counsellor .cx2{gap:20px;height:calc(100vh - 156px);min-height:560px;grid-template-columns:288px minmax(0,1fr)}
+
+/* sidebar (card level) */
+.pro #counsellor .cx2-side{gap:14px;padding:16px;border:1px solid var(--v-line);border-radius:20px;background:linear-gradient(180deg,var(--v-raised),var(--v-card));box-shadow:inset 0 1px 0 var(--v-hi),var(--v-sh1)}
+.pro #counsellor #cxNew{width:100%;justify-content:center;padding:13px 16px;border:0!important;border-radius:14px;color:#fff!important;font-size:14.5px;font-weight:600;
+  background:linear-gradient(135deg,var(--v-cobalt),#1f43c4 62%,var(--v-teal))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 10px 22px -10px var(--v-cobalt)!important;
+  transition:transform .25s var(--v-ease),box-shadow .25s,filter .25s}
+.pro #counsellor #cxNew:hover{transform:translateY(-2px);filter:brightness(1.07)}
+.pro #counsellor #cxNew:disabled{opacity:.55;transform:none;filter:none}
+.pro #counsellor .cx2-list{gap:2px;margin:0 -4px;padding:0 4px;scrollbar-width:thin;scrollbar-color:#c5cfe3 transparent}
+.pro #counsellor :is(.cx2-list,.cx2-log)::-webkit-scrollbar{width:8px}
+.pro #counsellor :is(.cx2-list,.cx2-log)::-webkit-scrollbar-thumb{background:#c9d3e6;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+.pro #counsellor .cx2-grp{margin:16px 8px 6px;font-size:10.5px;font-weight:600;letter-spacing:.14em;color:var(--v-muted)}
+.pro #counsellor .cx-conv{position:relative;border:1px solid transparent;border-radius:12px;animation:v-rise .4s var(--v-ease) both;transition:background .2s,border-color .2s,box-shadow .2s}
+.pro #counsellor .cx-conv:hover{background:var(--v-tint)}
+.pro #counsellor .cx-conv.active{background:var(--v-raised);border-color:var(--v-line);box-shadow:inset 0 1px 0 var(--v-hi),var(--v-sh1)}
+.pro #counsellor .cx-conv.active::before{content:"";position:absolute;left:-1px;top:10px;bottom:10px;width:3px;border-radius:3px;background:linear-gradient(var(--v-cobalt),var(--v-teal))}
+.pro #counsellor .cx-conv-title{padding:10px 12px;font-size:13.5px;font-weight:500;color:var(--v-text)}
+.pro #counsellor .cx-conv-del{opacity:0;border-radius:8px;transition:opacity .2s,background .2s,color .2s}
+.pro #counsellor .cx-conv:hover .cx-conv-del,.pro #counsellor .cx-conv.active .cx-conv-del,.pro #counsellor .cx-conv-del:focus-visible{opacity:1}
+.pro #counsellor .cx2-note{font-size:12px;color:var(--v-muted)}
+/* empty / loading states for the chat list */
+.pro #counsellor #cxList>p.muted{position:relative;margin:0;padding:88px 12px 8px;text-align:center;font-size:13px;color:var(--v-muted)}
+.pro #counsellor #cxList>p.muted::before{content:"";position:absolute;top:8px;left:50%;width:84px;height:68px;transform:translateX(-50%);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 64'%3E%3Crect x='6' y='8' width='46' height='30' rx='10' fill='%23e7edfc' stroke='%232f5bea' stroke-width='2'/%3E%3Cpath d='M16 38l-4 9 11-9' fill='%23e7edfc' stroke='%232f5bea' stroke-width='2' stroke-linejoin='round'/%3E%3Crect x='30' y='26' width='44' height='28' rx='10' fill='%23fff' stroke='%2314b8a6' stroke-width='2'/%3E%3Cpath d='M64 54l4 8-10-8' fill='%23fff' stroke='%2314b8a6' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M40 40h24M40 46h14' stroke='%23f2b544' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center/contain no-repeat}
+.pro #counsellor #cxList:empty::before{content:"";height:190px;border-radius:12px;background:linear-gradient(90deg,var(--v-tint) 25%,rgba(255,255,255,.95) 50%,var(--v-tint) 75%) 0 0/200% 100%;
+  -webkit-mask:repeating-linear-gradient(#000 0 40px,transparent 40px 52px);mask:repeating-linear-gradient(#000 0 40px,transparent 40px 52px);animation:v-shim 1.4s linear 4,v-fade .4s 5.6s forwards}
+
+/* main chat surface */
+.pro #counsellor .cx2-main{position:relative;border:1px solid var(--v-line);border-radius:20px;overflow:hidden;
+  background:radial-gradient(560px 280px at 100% 0,rgba(47,91,234,.07),transparent 70%),var(--v-card);box-shadow:inset 0 1px 0 var(--v-hi),var(--v-sh2)}
+
+/* header: glass, floats above the messages */
+.pro #counsellor .cx2-bar{position:absolute;inset:0 0 auto 0;z-index:5;gap:14px;padding:16px 24px;border-bottom:1px solid var(--v-glass-line);background:var(--v-glass);
+  -webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5)}
+.pro #counsellor .cx2-bar h1{display:flex;align-items:center;gap:10px;margin:0;font-size:22px;line-height:1.1;color:var(--v-text)}
+.pro #counsellor .cx2-bar h1::before{content:"";width:9px;height:9px;border-radius:3px;transform:rotate(45deg);background:linear-gradient(135deg,var(--v-gold),#ffd98a);box-shadow:0 0 0 4px rgba(242,181,68,.18)}
+.pro #counsellor .cx2-hist{border-radius:999px;font-weight:600}
+.pro #counsellor .cx2-status{gap:6px;margin-top:8px;min-height:26px}
+.pro #counsellor .cx2-status .pill-s{display:inline-flex;align-items:center;gap:0;padding:4px 11px 4px 9px;border:1px solid var(--v-line);border-radius:999px;background:rgba(10,26,58,.04);
+  font-size:12px;font-weight:600;color:var(--v-muted);font-variant-numeric:tabular-nums}
+.pro #counsellor .cx2-status .pill-s::before{content:"";flex:none;width:7px;height:7px;margin-right:7px;border-radius:50%;background:currentColor;opacity:.7}
+.pro #counsellor .cx2-status .pill-s .v-num{margin-right:.3em;min-width:.6em}
+.pro #counsellor .cx2-status .pill-s.good{color:#0b6b5b;background:rgba(20,184,166,.12);border-color:rgba(20,184,166,.3)}
+.pro #counsellor .cx2-status .pill-s.good::before{background:var(--v-teal);opacity:1;animation:v-pulse 2s infinite}
+.pro #counsellor .cx2-status .pill-s.warn{color:#8a5d0a;background:rgba(242,181,68,.16);border-color:rgba(242,181,68,.42)}
+.pro #counsellor .cx2-status .pill-s.bad{color:#a23e3e;background:rgba(229,86,107,.1);border-color:rgba(229,86,107,.3)}
+.pro #counsellor #cxStatus:empty{display:flex}
+.pro #counsellor #cxStatus:empty::before,.pro #counsellor #cxStatus:empty::after{content:"";height:25px;border-radius:999px;background:linear-gradient(90deg,var(--v-tint) 25%,rgba(255,255,255,.95) 50%,var(--v-tint) 75%) 0 0/200% 100%;animation:v-shim 1.4s linear 4,v-fade .4s 5.6s forwards}
+.pro #counsellor #cxStatus:empty::before{width:112px}.pro #counsellor #cxStatus:empty::after{width:158px}
+.pro #counsellor .cx-models{font-size:12px}
+
+/* messages */
+.pro #counsellor .cx2-log{gap:22px;padding:116px 28px 128px;scrollbar-width:thin;scrollbar-color:#c5cfe3 transparent}
+.pro #counsellor .cx-msg{gap:12px;animation:v-rise .5s var(--v-ease) both}
+.pro #counsellor .cx-avatar{width:32px;height:32px;margin-top:2px;border-radius:12px;font-size:11px;letter-spacing:.04em;color:#fff!important;
+  background:linear-gradient(135deg,var(--v-cobalt),var(--v-teal))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px -6px var(--v-cobalt)}
+.pro #counsellor .cx-msg.user .cx-bubble{max-width:min(620px,80%);padding:12px 18px;border-radius:20px 20px 6px 20px;font-size:15px;line-height:1.6;color:#fff!important;
+  background:linear-gradient(135deg,var(--v-cobalt),#2447c2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 12px 24px -12px rgba(47,91,234,.7)}
+.pro #counsellor .cx-msg.assistant .cx-bubble{max-width:min(780px,100%);padding:16px 20px;border:1px solid var(--v-line);border-radius:6px 20px 20px 20px;
+  background:var(--v-raised);box-shadow:inset 0 1px 0 var(--v-hi),var(--v-sh1)}
+.pro #counsellor .cx-chips-row{gap:6px;margin-bottom:12px}
+.pro #counsellor .cx-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid rgba(47,91,234,.16);border-radius:999px;background:rgba(47,91,234,.07);font-size:11.5px;font-weight:600;color:var(--v-cobalt)}
+.pro #counsellor .cx-chip::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--v-teal)}
+.pro #counsellor .cx-chip.warn{background:rgba(242,181,68,.16);border-color:rgba(242,181,68,.42);color:#8a5d0a}
+.pro #counsellor .cx-chip.warn::before{background:var(--v-gold)}
+/* thinking + streaming */
+.pro #counsellor .cx-typing{gap:5px;min-height:24px}
+.pro #counsellor .cx-typing span{width:7px;height:7px;background:linear-gradient(135deg,var(--v-cobalt),var(--v-teal));animation:v-bounce 1.1s var(--v-ease) infinite}
+.pro #counsellor .cx-typing span:nth-child(2){animation-delay:.15s}.pro #counsellor .cx-typing span:nth-child(3){animation-delay:.3s}
+.pro #counsellor .cx-typing em{margin-left:8px;font-size:13px;color:transparent;background:linear-gradient(90deg,var(--v-muted) 30%,var(--v-cobalt) 50%,var(--v-muted) 70%) 0 0/200% 100%;
+  -webkit-background-clip:text;background-clip:text;animation:v-shim 1.8s linear infinite}
+.pro #counsellor.v-busy .cx-msg.assistant:last-child .cx-body>:last-child:not(ul):not(ol):not(pre):not(.cx-table)::after,
+.pro #counsellor.v-busy .cx-msg.assistant:last-child .cx-body>:is(ul,ol):last-child>li:last-child::after{content:"";display:inline-block;width:2px;height:1.05em;margin-left:3px;vertical-align:-.17em;border-radius:2px;background:var(--v-cobalt);animation:v-blink 1s steps(2) infinite}
+/* answer text */
+.pro #counsellor .cx-body{font-size:15px;line-height:1.72;color:var(--v-text)}
+.pro #counsellor .cx-body h4{margin:18px 0 8px;font-size:16px;color:var(--v-text)}
+.pro #counsellor .cx-body :is(ul,ol){padding-left:22px}
+.pro #counsellor .cx-body li::marker{color:var(--v-cobalt);font-weight:600}
+.pro #counsellor .cx-body a{color:var(--v-cobalt);text-decoration-color:rgba(47,91,234,.35);text-underline-offset:3px;transition:text-decoration-color .2s}
+.pro #counsellor .cx-body a:hover{text-decoration-color:currentColor}
+.pro #counsellor .cx-body code{padding:2px 6px;border-radius:6px;background:var(--v-tint);font-size:13px;color:var(--v-ink)}
+.pro #counsellor .cx-body pre{margin:12px 0;padding:14px 16px;border-radius:14px;background:var(--v-night);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.pro #counsellor .cx-body pre code{background:none;color:#e6ecfb}
+.pro #counsellor .cx-body blockquote{margin:12px 0;padding:10px 14px;border-left:3px solid var(--v-gold);border-radius:0 12px 12px 0;background:rgba(242,181,68,.1);color:var(--v-ink)}
+.pro #counsellor .cx-table{margin:12px 0;border:1px solid var(--v-line);border-radius:14px}
+.pro #counsellor .cx-table table{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums}
+.pro #counsellor .cx-table :is(th,td){padding:9px 12px;border:0;border-bottom:1px solid var(--v-line)}
+.pro #counsellor .cx-table th{background:var(--v-tint);font-size:11.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--v-muted)}
+.pro #counsellor .cx-table tbody tr:nth-child(even) td{background:rgba(10,26,58,.025)}
+.pro #counsellor .cx-table tr:last-child td{border-bottom:0}
+.pro #counsellor sup.cx-cite{display:inline-block;margin:0 1px;padding:0 5px;border-radius:6px;background:rgba(47,91,234,.1);font-size:10.5px;font-weight:600;color:var(--v-cobalt);transition:background .2s,color .2s}
+.pro #counsellor sup.cx-cite:hover{background:var(--v-cobalt);color:#fff}
+.pro #counsellor .cx-flag{display:flex;gap:8px;font-size:12px;line-height:1.5;color:var(--v-muted)}
+.pro #counsellor .cx-flag::before{content:"i";flex:none;width:15px;height:15px;margin-top:2px;border-radius:50%;background:var(--v-tint);font-size:10px;font-weight:700;line-height:15px;text-align:center;color:var(--v-cobalt)}
+.pro #counsellor .cx-flag.warn{color:#8a5d0a}.pro #counsellor .cx-flag.warn::before{background:rgba(242,181,68,.25);color:#8a5d0a}
+.pro #counsellor .cx-error{color:#a23e3e}
+/* source chips */
+.pro #counsellor .cx-src-h{display:flex;align-items:center;gap:10px;margin:18px 0 10px;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--v-muted)}
+.pro #counsellor .cx-src-h::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--v-line),transparent)}
+.pro #counsellor .cx-src-grid{gap:10px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.pro #counsellor .cx-srcc{position:relative;padding:12px 14px;border:1px solid var(--v-line);border-radius:14px;background:linear-gradient(180deg,var(--v-raised),var(--v-paper));
+  box-shadow:inset 0 1px 0 var(--v-hi),0 1px 2px rgba(10,26,58,.05);animation:v-rise .45s var(--v-ease) both;transition:transform .25s var(--v-ease),box-shadow .25s,border-color .25s}
+.pro #counsellor a.cx-srcc:hover{transform:translateY(-4px);border-color:rgba(47,91,234,.45);box-shadow:inset 0 1px 0 var(--v-hi),0 18px 30px -16px rgba(47,91,234,.4)}
+.pro #counsellor a.cx-srcc::after{content:"↗";position:absolute;top:10px;right:12px;font-size:13px;color:var(--v-cobalt);opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .2s}
+.pro #counsellor a.cx-srcc:hover::after{opacity:1;transform:none}
+.pro #counsellor .cx-srcc>b{width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,var(--v-cobalt),var(--v-teal));font-size:12px;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.3)}
+.pro #counsellor .cx-srcc strong{padding-right:16px;font-size:13.5px;color:var(--v-text)}
+.pro #counsellor .cx-srcc small{display:block;margin-top:3px;font-size:12px;color:var(--v-muted)}
+.pro #counsellor .cx-srcc .badge{padding:1px 8px;border-radius:999px;font-size:11px;font-weight:600}
+.pro #counsellor .cx-srcc.flash{animation:v-flash 1.4s ease}
+.pro #counsellor .cx-tools{margin-top:12px;opacity:0;transform:translateY(3px);transition:opacity .25s,transform .25s var(--v-ease)}
+.pro #counsellor .cx-bubble:hover .cx-tools,.pro #counsellor .cx-tools:focus-within{opacity:1;transform:none}
+.pro #counsellor .cx-tools .link-btn{padding:5px 12px;border:1px solid var(--v-line);border-radius:999px;background:var(--v-card);font-size:12px;font-weight:600;color:var(--v-muted);cursor:pointer;transition:color .2s,border-color .2s,background .2s}
+.pro #counsellor .cx-tools .link-btn:hover{border-color:var(--v-cobalt);color:var(--v-cobalt);background:rgba(47,91,234,.05)}
+@media(hover:none){.pro #counsellor .cx-tools{opacity:1;transform:none}}
+
+/* ---------- empty state: boarding-pass hero + suggestion cards ---------- */
+.pro #counsellor .cx2-welcome{width:100%;max-width:900px;margin:0 auto;text-align:left}
+.pro #counsellor .v-hero{position:relative;isolation:isolate;overflow:hidden;padding:28px 34px 0;border-radius:24px;color:#fff;animation:v-rise .6s var(--v-ease) both;
+  background:radial-gradient(620px 320px at 100% 0,rgba(47,91,234,.6),transparent 62%),radial-gradient(380px 220px at 0 100%,rgba(20,184,166,.2),transparent 65%),linear-gradient(160deg,var(--v-ink),var(--v-night));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 10px rgba(7,18,43,.18),0 36px 60px -30px rgba(7,18,43,.75)}
+.pro #counsellor .v-hero::before{content:"";position:absolute;z-index:-1;top:10%;right:-5%;width:54%;aspect-ratio:2/1;opacity:.4;
+  background:radial-gradient(circle,rgba(255,255,255,.85) 1px,transparent 1.5px) 0 0/8px 8px;
+  -webkit-mask:var(--v-map) center/100% 100% no-repeat;mask:var(--v-map) center/100% 100% no-repeat;
+  --v-map:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100'%3E%3Cg fill='%23fff'%3E%3Cpath d='M18 14L45 8 62 12 66 22 58 32 52 40 44 46 36 42 28 34 20 26z'/%3E%3Cpath d='M70 6L82 5 84 12 74 15z'/%3E%3Cpath d='M48 52L58 50 66 58 62 72 54 88 48 84 46 66z'/%3E%3Cpath d='M92 16L108 12 116 18 110 26 98 28 90 24z'/%3E%3Cpath d='M92 32L110 30 122 40 118 58 108 72 98 64 92 48z'/%3E%3Cpath d='M114 12L150 8 182 14 184 30 170 42 156 52 140 44 126 40 118 28z'/%3E%3Cpath d='M138 44L150 46 146 60z'/%3E%3Cpath d='M158 70L180 68 184 80 168 86 158 80z'/%3E%3C/g%3E%3C/svg%3E")}
+.pro #counsellor .v-route{position:absolute;z-index:-1;top:10%;right:-5%;width:54%;aspect-ratio:2/1;height:auto;overflow:visible;pointer-events:none}
+.pro #counsellor .v-route .v-arc{fill:none;stroke:var(--v-gold);stroke-width:.7;stroke-linecap:round;stroke-dasharray:1.6 1.6;opacity:.9;animation:v-dash 2.4s linear infinite}
+.pro #counsellor .v-route .v-node{fill:#fff}
+.pro #counsellor .v-route .v-origin{fill:var(--v-gold)}
+.pro #counsellor .v-route .v-ring{fill:none;stroke:var(--v-gold);stroke-width:.5;animation:v-ping 2.4s ease-out infinite}
+.pro #counsellor .v-route .v-plane{fill:var(--v-gold)}
+.pro #counsellor .v-kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:rgba(255,255,255,.07);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--v-gold)}
+.pro #counsellor .v-kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--v-gold);box-shadow:0 0 0 4px rgba(242,181,68,.2)}
+.pro #counsellor .v-hero h2{max-width:17ch;margin:14px 0 10px;font-size:clamp(28px,3.2vw,38px);line-height:1.05;color:#fff}
+.pro #counsellor .v-hero p{max-width:58ch;margin:0;font-size:14px;line-height:1.6;color:rgba(222,231,252,.78)!important}
+.pro #counsellor .v-pass{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:14px 36px;margin:22px -34px 0;padding:14px 34px 16px;border-top:2px dashed rgba(255,255,255,.2);background:rgba(255,255,255,.035)}
+.pro #counsellor .v-pass::before,.pro #counsellor .v-pass::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--v-card)}
+.pro #counsellor .v-pass::before{left:-11px}.pro #counsellor .v-pass::after{right:-11px}
+.pro #counsellor .v-pass>div{display:grid;gap:3px}
+.pro #counsellor .v-pass small{font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.pro #counsellor .v-pass b{font-size:15px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
+.pro #counsellor .v-barcode{margin-left:auto;width:96px;height:30px;opacity:.5;background:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 4px,#fff 4px 5px,transparent 5px 8px,#fff 8px 11px,transparent 11px 13px)}
+.pro #counsellor .cx2-sugg{gap:12px;margin-top:20px;grid-template-columns:1fr 1fr}
+.pro #counsellor .cx2-sugg::before{content:"Try asking";grid-column:1/-1;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--v-muted)}
+.pro #counsellor .cx2-sg{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;align-items:center;padding:13px 44px 13px 14px;border:1px solid var(--v-line);border-radius:20px;background:var(--v-raised);
+  box-shadow:inset 0 1px 0 var(--v-hi),var(--v-sh1);text-align:left;animation:v-rise .55s var(--v-ease) both;transition:transform .3s var(--v-ease),box-shadow .3s,border-color .3s}
+.pro #counsellor .cx2-sg::before{content:"";grid-row:1/3;width:40px;height:40px;border-radius:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+  background:var(--v-ic) center/20px no-repeat,linear-gradient(135deg,var(--c1,var(--v-cobalt)),var(--c2,var(--v-teal)))}
+.pro #counsellor .cx2-sg::after{content:"→";position:absolute;top:50%;right:18px;font-size:17px;color:var(--v-cobalt);opacity:0;transform:translate(-6px,-50%);transition:opacity .25s,transform .3s var(--v-ease)}
+.pro #counsellor .cx2-sg:hover{transform:translateY(-4px);border-color:rgba(47,91,234,.4);box-shadow:inset 0 1px 0 var(--v-hi),0 22px 36px -18px rgba(47,91,234,.4)}
+.pro #counsellor .cx2-sg:hover::after{opacity:1;transform:translate(0,-50%)}
+.pro #counsellor .cx2-sg b{margin:0 0 3px;font-size:14.5px;font-weight:600;line-height:1.35;color:var(--v-text)}
+.pro #counsellor .cx2-sg small{font-size:12.5px;color:var(--v-muted)}
+.pro #counsellor .cx2-sg:nth-child(1){animation-delay:.2s;--c1:#2f5bea;--c2:#4d7bff;--v-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9l10-5 10 5-10 5z'/%3E%3Cpath d='M6 11.5V16c0 1.5 3 3 6 3s6-1.5 6-3v-4.5'/%3E%3C/svg%3E")}
+.pro #counsellor .cx2-sg:nth-child(2){animation-delay:.26s;--c1:#14b8a6;--c2:#0b7f77;--v-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7v10M9.5 9.5c0-1 1.2-1.7 2.5-1.7s2.5.7 2.5 1.7-1.2 1.5-2.5 1.8-2.5.8-2.5 1.8 1.2 1.7 2.5 1.7 2.5-.7 2.5-1.7'/%3E%3C/svg%3E")}
+.pro #counsellor .cx2-sg:nth-child(3){animation-delay:.32s;--c1:#f2b544;--c2:#e8863f;--v-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1zM4 9h16M8 3v4M16 3v4'/%3E%3C/svg%3E")}
+.pro #counsellor .cx2-sg:nth-child(4){animation-delay:.38s;--c1:#0a1a3a;--c2:#2f5bea;--v-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l18-8-8 18-2-8z'/%3E%3C/svg%3E")}
+
+/* ---------- composer dock (glass, floats over the log) ---------- */
+.pro #counsellor .cx2-input{position:relative;z-index:6;align-items:flex-end;gap:10px;margin:-84px 24px 6px;padding:10px 10px 10px 20px;border:1px solid var(--v-glass-line);border-radius:22px;background:var(--v-glass);
+  -webkit-backdrop-filter:blur(16px) saturate(1.5);backdrop-filter:blur(16px) saturate(1.5);
+  box-shadow:inset 0 1px 0 var(--v-hi),0 2px 6px rgba(10,26,58,.06),0 20px 44px -16px rgba(10,26,58,.3);transition:box-shadow .3s,border-color .3s}
+.pro #counsellor .cx2-input:focus-within{border-color:rgba(47,91,234,.55);box-shadow:inset 0 1px 0 var(--v-hi),0 0 0 4px rgba(47,91,234,.14),0 20px 44px -16px rgba(47,91,234,.4)}
+.pro #counsellor .cx2-input textarea{min-height:28px;padding:10px 4px;border:0!important;border-radius:0;background:transparent!important;box-shadow:none!important;font-size:15px;line-height:1.55;color:var(--v-text)}
+.pro #counsellor .cx2-input textarea::placeholder{color:#8a97ad}
+.pro #counsellor .cx2-input textarea:focus-visible{outline:0}
+.pro #counsellor .cx2-send{width:44px;height:44px;border-radius:14px;color:#fff;background:linear-gradient(135deg,var(--v-cobalt),#1f43c4)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 18px -8px var(--v-cobalt);transition:transform .25s var(--v-ease),box-shadow .25s}
+.pro #counsellor .cx2-send svg{width:20px;height:20px;transition:transform .3s var(--v-ease)}
+.pro #counsellor .cx2-send:hover{transform:translateY(-2px)}
+.pro #counsellor .cx2-send:hover svg{transform:translate(2px,-2px)}
+.pro #counsellor #cxStop{align-self:center;padding:10px 18px;border-radius:999px;font-weight:600}
+.pro #counsellor .cx2-foot{position:relative;z-index:6;padding:0 32px 14px;background:var(--v-card);font-size:11.5px;line-height:1.55;color:var(--v-muted)}
+.pro #counsellor .cx2-down{right:28px;bottom:176px;width:40px;height:40px;border:1px solid var(--v-glass-line);background:var(--v-glass);color:var(--v-cobalt);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 24px -10px rgba(10,26,58,.4);transition:transform .25s var(--v-ease),box-shadow .25s}
+.pro #counsellor .cx2-down:hover{transform:translateY(-3px)}
+/* tooltips on icon buttons */
+.pro #counsellor :is(.cx2-send,.cx2-down,.cx-conv-del)[aria-label]::after{content:attr(aria-label);position:absolute;right:0;bottom:calc(100% + 10px);z-index:20;padding:5px 10px;border-radius:8px;white-space:nowrap;
+  background:var(--v-night);font-size:11.5px;font-weight:600;color:#fff;box-shadow:0 8px 20px -6px rgba(7,18,43,.5);opacity:0;transform:translateY(4px);pointer-events:none;transition:opacity .2s,transform .2s var(--v-ease)}
+.pro #counsellor .cx-conv-del[aria-label]{position:relative}
+.pro #counsellor .cx-conv-del[aria-label]::after{top:50%;bottom:auto;right:calc(100% + 6px);transform:translate(4px,-50%)}
+.pro #counsellor :is(.cx2-send,.cx2-down,.cx-conv-del)[aria-label]:is(:hover,:focus-visible)::after{opacity:1;transform:none}
+.pro #counsellor .cx-conv-del[aria-label]:is(:hover,:focus-visible)::after{transform:translate(0,-50%)}
+
+/* ---------- small screens ---------- */
+@media(max-width:900px){
+  .pro #counsellor .cx2{height:calc(100vh - 230px);grid-template-columns:1fr}
+  .pro #counsellor .cx2-bar{position:relative;padding:12px 16px}
+  .pro #counsellor .cx2-status{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .pro #counsellor .cx2-status .pill-s{flex:none}
+  .pro #counsellor .cx2-log{padding:20px 14px 124px}
+  .pro #counsellor .cx2-foot{font-size:11px}
+  .pro #counsellor .cx2-input{margin:-84px 12px 6px}
+  .pro #counsellor .cx2-foot{padding:0 18px 12px}
+  .pro #counsellor .cx2-down{right:16px;bottom:170px}
+  .pro #counsellor .cx2-sugg{grid-template-columns:1fr}
+  .pro #counsellor .v-hero{padding:24px 22px 0}
+  .pro #counsellor .v-pass{margin:18px -22px 0;padding:14px 22px 16px;gap:12px 24px}
+  .pro #counsellor .v-barcode{display:none}
+  .pro #counsellor .cx2-side{background:var(--v-glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+  .pro #counsellor .cx-msg.user .cx-bubble{max-width:88%}
+}
+
+/* ---------- reduced motion ---------- */
+@media(prefers-reduced-motion:reduce){
+  .pro #counsellor,.pro #counsellor *,.pro #counsellor *::before,.pro #counsellor *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
